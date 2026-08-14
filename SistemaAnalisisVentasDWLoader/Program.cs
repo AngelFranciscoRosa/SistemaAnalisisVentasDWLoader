@@ -49,6 +49,14 @@ Console.WriteLine(dateResult.Message);
 
 Console.WriteLine();
 
+Console.WriteLine("Limpiando tabla FactSales...");
+
+etl.ClearFactTables();
+
+Console.WriteLine("FactSales limpiada correctamente.");
+
+Console.WriteLine();
+
 var factResult = etl.LoadFactSales();
 
 Console.WriteLine($"Proceso     : {factResult.ProcessName}");

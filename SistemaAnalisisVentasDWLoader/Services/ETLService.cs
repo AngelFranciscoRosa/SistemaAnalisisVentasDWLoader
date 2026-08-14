@@ -177,6 +177,23 @@ public class ETLService
         return result;
     }
 
+    //limpiar tabla de hechos
+
+    public void ClearFactTables()
+    {
+        using SqlConnection connection = SqlConnectionFactory.Create();
+
+        connection.Open();
+
+        string sql = @"
+        DELETE FROM FactSales;
+    ";
+
+        SqlCommand command = new(sql, connection);
+
+        command.ExecuteNonQuery();
+    }
+
     //load factsales
 
     public LoadResult LoadFactSales()
